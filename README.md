@@ -59,13 +59,16 @@ surabaya-gee-urban-features-extraction/
 ### 1. Clone repositori
 
 ```bash
-git clone https://github.com/username/surabaya-gee-urban-features-extraction.git
+git clone https://github.com/TOPIHITAMRAWR/surabaya-gee-urban-features-extraction.git
 cd surabaya-gee-urban-features-extraction
 ```
 
 ### 2. Install dependensi
 
+Pastikan menginstal `earthengine-api` (bukan `ee`) untuk menghindari konflik:
+
 ```bash
+pip uninstall ee -y
 pip install -r requirements.txt
 ```
 
@@ -78,24 +81,42 @@ Pilih **Indonesia** → **Level 3** → format **Shapefile**.
 
 Letakkan semua file hasil download (`.shp`, `.dbf`, `.shx`, `.prj`, `.cpg`) ke dalam folder `data/raw/`.
 
-### 4. Autentikasi Google Earth Engine
+---
+
+## 🛠️ Persiapan & Autentikasi Google Earth Engine (GEE)
+
+Proyek ini membutuhkan akses ke GEE API melalui Google Cloud Project (GCP). Ikuti langkah berikut:
+
+### 4. Buat Google Cloud Project
+
+1. Buka [Google Cloud Console](https://console.cloud.google.com/)
+2. Klik **New Project**, beri nama, lalu catat **Project ID**-nya
+3. Di search bar Cloud Console, cari **"Google Earth Engine API"** lalu klik **Enable**
+
+### 5. Daftarkan Akses Earth Engine
+
+1. Buka halaman [Registrasi Earth Engine](https://code.earthengine.google.com/register)
+2. Pilih opsi **Non-commercial / Unpaid** (untuk keperluan akademis/student)
+3. Pada pilihan project, pilih **Select an existing Google Cloud project**, lalu pilih Project ID yang baru dibuat
+4. Tunggu konfirmasi akses (biasanya instan untuk akun akademis)
+
+### 6. Autentikasi di Jupyter Notebook
+
+Jalankan cell berikut **sekali saja** di awal, lalu komentari setelah berhasil:
 
 ```python
 import ee
+
+# Jalankan sekali untuk login, lalu komentari baris ini
 ee.Authenticate()
+
+# Ganti dengan Project ID Google Cloud milik Anda
+ee.Initialize(project='GANTI-DENGAN-PROJECT-ID-ANDA')
 ```
 
-Jalankan perintah ini sekali, lalu komentari baris tersebut di notebook.
+Saat `ee.Authenticate()` dijalankan, browser akan terbuka meminta izin akses. Setelah disetujui, salin kode otorisasi dan paste di kotak input yang muncul di notebook.
 
-### 5. Sesuaikan Project ID
-
-Ganti `project='nama_projek_kamu'` di cell inisialisasi dengan GEE Project ID milik Anda:
-
-```python
-ee.Initialize(project='YOUR_GEE_PROJECT_ID')
-```
-
-### 6. Jalankan notebook
+### 7. Jalankan notebook
 
 Jalankan notebook secara berurutan: `01_` terlebih dahulu, kemudian `02_`.
 
