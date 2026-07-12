@@ -89,7 +89,7 @@ Jalankan perintah ini sekali, lalu komentari baris tersebut di notebook.
 
 ### 5. Sesuaikan Project ID
 
-Ganti `project='graphic-parsec-480402-k7'` di cell inisialisasi dengan GEE Project ID milik Anda:
+Ganti `project='nama_projek_kamu'` di cell inisialisasi dengan GEE Project ID milik Anda:
 
 ```python
 ee.Initialize(project='YOUR_GEE_PROJECT_ID')
